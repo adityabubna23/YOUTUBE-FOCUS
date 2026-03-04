@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <!-- Clock circle -->
+  <circle cx="64" cy="60" r="34" fill="none" stroke="#4caf50" stroke-width="4"/>
+  <!-- Clock hands -->
+  <line x1="64" y1="60" x2="64" y2="38" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="60" x2="78" y2="68" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/>
+  <!-- Center dot -->
+  <circle cx="64" cy="60" r="3" fill="#4caf50"/>
+  <!-- Focus text -->
+  <text x="64" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e8e8e8">FOCUS</text>
+</svg>

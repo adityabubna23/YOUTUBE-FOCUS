@@ -1,0 +1,295 @@
+/* ── Reset & Base ─────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 340px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ── Header ──────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff4444;
+}
+
+.logo h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+
+/* ── Badge ───────────────────────────────────── */
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-off {
+  background: #2a2a2a;
+  color: #888;
+}
+
+.badge-on {
+  background: #1a3a1a;
+  color: #4caf50;
+}
+
+/* ── Sections ────────────────────────────────── */
+.section {
+  margin: 12px 0;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #2a2a2a;
+  margin: 4px 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8e8e8;
+}
+
+.label-sm {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ── Toggle Switch ───────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch-sm {
+  width: 36px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #333;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.switch-sm .slider::before {
+  height: 14px;
+  width: 14px;
+}
+
+.switch input:checked + .slider {
+  background: #4caf50;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.switch-sm input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+/* ── Schedule Settings ───────────────────────── */
+.schedule-settings {
+  margin-top: 12px;
+}
+
+.schedule-settings.hidden {
+  display: none;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.time-field {
+  flex: 1;
+}
+
+.time-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.time-field input[type="time"] {
+  width: 100%;
+  padding: 6px 8px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #e8e8e8;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.time-field input[type="time"]:focus {
+  border-color: #4caf50;
+}
+
+.time-separator {
+  color: #555;
+  font-size: 18px;
+  margin-top: 16px;
+}
+
+/* ── Day Buttons ─────────────────────────────── */
+.days-grid {
+  display: flex;
+  gap: 4px;
+}
+
+.day-btn {
+  flex: 1;
+  padding: 5px 0;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  background: #1a1a1a;
+  color: #666;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.day-btn:hover {
+  background: #222;
+  color: #aaa;
+}
+
+.day-btn.active {
+  background: #1a3a1a;
+  color: #4caf50;
+  border-color: #4caf50;
+}
+
+/* ── Checklist ───────────────────────────────── */
+.checklist {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #bbb;
+  cursor: pointer;
+}
+
+.check-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #444;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.check-item input[type="checkbox"]:checked {
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.check-item input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px;
+  left: 1px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── Footer ──────────────────────────────────── */
+.footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 12px;
+  color: #444;
+}
